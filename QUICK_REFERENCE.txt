@@ -1,0 +1,145 @@
+╔════════════════════════════════════════════════════════════════════╗
+║     MICROSOFT COST ANALYTICS SYSTEM - QUICK REFERENCE             ║
+╚════════════════════════════════════════════════════════════════════╝
+
+┌─ LAUNCHING THE APPLICATION ───────────────────────────────────────┐
+│                                                                    │
+│  Method 1: Startup Script (NEW WINDOW)                            │
+│  $ ./start_app.sh                                                 │
+│  → Select 1 for Web Interface (opens in new window)               │
+│  → Select 2 for CLI Menu                                          │
+│                                                                    │
+│  Method 2: Direct Web Launch (NEW WINDOW)                         │
+│  $ python3 scripts/launch_web.py                                  │
+│                                                                    │
+│  Method 3: CLI Menu                                               │
+│  $ python3 scripts/cli_menu.py                                    │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ FIRST TIME SETUP ────────────────────────────────────────────────┐
+│                                                                    │
+│  1. Launch app: ./start_app.sh                                    │
+│  2. Click "Test Connection"                                       │
+│  3. Authenticate in browser (jhicks.admin@sensortechcanada.com)  │
+│  4. Click "Start Full Refresh"                                    │
+│  5. Wait 5-10 minutes                                             │
+│  6. Review generated files in data/ and output/ folders           │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ CONFIGURATION ───────────────────────────────────────────────────┐
+│                                                                    │
+│  File: infra/config.yaml                                          │
+│                                                                    │
+│  ✓ tenant_id: 989cdbcd-474f-44c3-98e4-6cdfc81c901c              │
+│  ✓ sharepoint_site_url: https://sensortechca.sharepoint.com/...  │
+│  ✓ admin_email: jhicks.admin@sensortechcanada.com                │
+│  ○ azure_subscription_ids: []  (add if needed)                    │
+│  ○ teams_webhook_url: ""  (add for notifications)                 │
+│  ○ monthly_budget_by_service: {}  (add for alerts)                │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ GENERATED FILES ─────────────────────────────────────────────────┐
+│                                                                    │
+│  📁 data/ (input data)                                            │
+│    • InvoiceLines.xlsx                                            │
+│    • AzureUsage.xlsx                                              │
+│    • EmailUsage.xlsx                                              │
+│    • TeamsUsage.xlsx                                              │
+│    • SharePointUsage.xlsx                                         │
+│    • OneDriveUsage.xlsx                                           │
+│    • PSTNCallRecords.xlsx                                         │
+│    • Licenses.xlsx                                                │
+│                                                                    │
+│  📁 output/ (analysis & reports)                                  │
+│    • recommendations/M365_Recommendations.xlsx                    │
+│    • recommendations/Azure_Recommendations.xlsx                   │
+│    • recommendations/Security_Risks.xlsx                          │
+│    • recommendations/Anomalies.xlsx                               │
+│    • Monthly_Report_YYYY-MM.pdf                                   │
+│    • validation_report.txt                                        │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ COMMON TASKS ────────────────────────────────────────────────────┐
+│                                                                    │
+│  Test Connection:                                                 │
+│  $ python3 scripts/test_sharepoint.py                             │
+│                                                                    │
+│  Run Full Refresh:                                                │
+│  $ python3 scripts/run_full_refresh.py                            │
+│                                                                    │
+│  View Configuration:                                              │
+│  $ cat infra/config.yaml                                          │
+│                                                                    │
+│  Check Generated Files:                                           │
+│  $ ls -lh data/                                                   │
+│  $ ls -lh output/recommendations/                                 │
+│                                                                    │
+│  Run Tests:                                                       │
+│  $ pytest tests/                                                  │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ TROUBLESHOOTING ─────────────────────────────────────────────────┐
+│                                                                    │
+│  ❌ Python not found                                              │
+│  → Use: python3 instead of python                                 │
+│                                                                    │
+│  ❌ Module not found errors                                       │
+│  → Install: python3 -m pip install --user -r infra/requirements.txt
+│                                                                    │
+│  ❌ Authentication fails                                          │
+│  → Check: Using correct admin account                             │
+│  → Grant all requested permissions in browser                     │
+│                                                                    │
+│  ❌ SharePoint upload fails                                       │
+│  → Verify: SharePoint site URL in config.yaml                     │
+│  → Check: Write permissions to site                               │
+│                                                                    │
+│  ❌ No data collected                                             │
+│  → Verify: Invoice emails exist in mailbox                        │
+│  → Check: Azure subscription IDs configured (if monitoring Azure) │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ MONTHLY WORKFLOW ────────────────────────────────────────────────┐
+│                                                                    │
+│  1. Launch app (1st of month)                                     │
+│  2. Run full refresh                                              │
+│  3. Review validation report                                      │
+│  4. Check recommendations                                         │
+│  5. Update Power BI dashboard                                     │
+│  6. Share PDF report with stakeholders                            │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ SUPPORT & DOCUMENTATION ─────────────────────────────────────────┐
+│                                                                    │
+│  📄 README.md - Complete system documentation                     │
+│  📄 QUICKSTART.md - Step-by-step getting started                  │
+│  📄 REVIEW.md - Comprehensive code review                         │
+│  📄 DEMONSTRATION.md - Demo script and walkthrough                │
+│  📄 infra/config.yaml - Configuration reference                   │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+┌─ KEY FEATURES ────────────────────────────────────────────────────┐
+│                                                                    │
+│  ✓ Automated invoice harvesting from Outlook                      │
+│  ✓ M365 usage collection (Email, Teams, SharePoint, OneDrive)    │
+│  ✓ Azure cost export and analysis                                 │
+│  ✓ License optimization recommendations                           │
+│  ✓ Azure cost optimization suggestions                            │
+│  ✓ Security & compliance risk register                            │
+│  ✓ Cost anomaly detection                                         │
+│  ✓ Executive PDF report generation                                │
+│  ✓ SharePoint integration (Canadian data residency)              │
+│  ✓ Power BI dashboard support                                     │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+Version: 1.0 | Date: November 2025 | Status: Production Ready
+

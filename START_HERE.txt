@@ -1,0 +1,40 @@
+╔══════════════════════════════════════════════════════════════╗
+║           MICROSOFT COST ANALYTICS SYSTEM                    ║
+║                  START HERE - COPY & PASTE                    ║
+╚══════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TO START THE APPLICATION:
+
+Copy this entire line and paste into Terminal:
+
+cd "/Users/jshicks3/Microsoft Expenses" && ./start.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TO RUN DATA REFRESH:
+
+Copy this entire line and paste into Terminal:
+
+cd "/Users/jshicks3/Microsoft Expenses" && ./run-refresh.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TO TEST CONNECTION:
+
+Copy this entire line and paste into Terminal:
+
+cd "/Users/jshicks3/Microsoft Expenses" && ./test-connection.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHAT HAPPENS:
+
+1. Scripts handle paths with spaces automatically
+2. Browser opens in Comet automatically  
+3. You'll sign in twice (admin + invoice account)
+4. Everything works reliably
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+

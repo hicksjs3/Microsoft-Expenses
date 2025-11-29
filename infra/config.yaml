@@ -1,0 +1,57 @@
+# Microsoft Cost Analytics System Configuration
+
+# Microsoft 365 / Entra ID Configuration
+tenant_id: "989cdbcd-474f-44c3-98e4-6cdfc81c901c"
+client_id: ""  # Optional: if using service principal
+admin_email: "jhicks.admin@sensortechcanada.com"
+invoice_mailbox: "jhicks@sensortechcanada.com"  # Mailbox to harvest invoices from
+
+# SharePoint Configuration
+sharepoint_site_url: "https://sensortechca.sharepoint.com/sites/MicrosoftCostReview"
+sharepoint_library: "Documents"  # Document library name
+sharepoint_folders:
+  invoices: "Data/Invoices"
+  usage: "Data/Usage"
+  azure: "Data/Azure"
+  recommendations: "Data/Recommendations"
+  reports: "Reports"
+
+# Azure Configuration
+azure_subscription_ids: []  # List of subscription IDs to monitor
+canadian_regions:
+  - "canadacentral"
+  - "canadaeast"
+
+# Data Collection Settings
+lookback_days: 90  # Days of historical data to collect
+invoice_email_sender: "microsoft-noreply@microsoft.com"
+invoice_email_subject_contains: "Your Microsoft invoice"
+
+# Budget & Alert Thresholds
+budget_threshold_percent: 80  # Alert when 80% of budget consumed
+monthly_budget_by_service: {}  # e.g., {"Exchange": 5000, "Azure": 10000}
+
+# Security & Compliance
+mfa_enforcement_date: ""  # Date when MFA enforcement begins (YYYY-MM-DD)
+data_residency_required: true
+canadian_storage_only: true
+
+# Recommendation Rules
+inactive_user_threshold_days: [30, 60, 90]  # Days of inactivity to flag
+e5_downgrade_analysis_days: 60  # Days to analyze E5 feature usage
+cost_spike_threshold_sigma: 3  # Standard deviations for anomaly detection
+cost_spike_threshold_percent: 20  # Day-over-day percentage change
+
+# Power BI Settings
+powerbi_workspace: ""  # Power BI workspace name (optional)
+powerbi_dataset: "Microsoft_Usage_and_Cost"
+
+# Reporting
+report_recipients: []  # Email addresses for PDF reports
+teams_webhook_url: ""  # Teams webhook for notifications
+report_timezone: "America/Toronto"
+
+# Local Storage (before upload to SharePoint)
+local_data_path: "./data"
+local_output_path: "./output"
+

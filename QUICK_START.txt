@@ -1,0 +1,61 @@
+╔══════════════════════════════════════════════════════════════╗
+║  MICROSOFT COST ANALYTICS - QUICK START                      ║
+╚══════════════════════════════════════════════════════════════╝
+
+COPY AND PASTE THESE COMMANDS INTO TERMINAL:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. START THE APPLICATION (Web Interface):
+   
+   cd "/Users/jshicks3/Microsoft Expenses" && ./start.sh
+
+   OR use the simple script:
+   
+   ./start.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2. RUN FULL DATA REFRESH:
+   
+   cd "/Users/jshicks3/Microsoft Expenses" && ./run-refresh.sh
+
+   OR:
+   
+   ./run-refresh.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3. TEST CONNECTION:
+   
+   cd "/Users/jshicks3/Microsoft Expenses" && ./test-connection.sh
+
+   OR:
+   
+   ./test-connection.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHAT TO EXPECT:
+
+• First time: You'll sign in TWICE
+  1. As admin (jhicks.admin@sensortechcanada.com) - for most operations
+  2. As jhicks@sensortechcanada.com - for invoice access
+
+• Browser will open automatically in Comet
+
+• Data files saved to: ./data/
+• Reports saved to: ./output/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TROUBLESHOOTING:
+
+If scripts don't run:
+  chmod +x start.sh run-refresh.sh test-connection.sh
+
+If Python not found:
+  Use: python3 (not python)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+

@@ -1,0 +1,207 @@
+// Microsoft Cost Analytics - Power BI DAX Measures
+
+// Total Cost - Sum of invoice totals and Azure costs
+Total Cost = 
+VAR InvoiceCost = 
+    SUMX(InvoiceLines, InvoiceLines[TotalAmount])
+VAR AzureCost = 
+    SUMX(AzureUsage, AzureUsage[PreTaxCost])
+RETURN
+    InvoiceCost + AzureCost
+
+// Cost by Service - Grouped by workload/service
+Cost by Service = 
+VAR InvoiceCostByService = 
+    SUMX(
+        InvoiceLines,
+        InvoiceLines[TotalAmount]
+    )
+VAR AzureCostByService = 
+    SUMX(
+        AzureUsage,
+        AzureUsage[PreTaxCost]
+    )
+RETURN
+    InvoiceCostByService + AzureCostByService
+
+// Monthly Cost - Cost grouped by month
+Monthly Cost = 
+CALCULATE(
+    [Total Cost],
+    GROUPBY(
+        'Calendar'[Month],
+        'Calendar'[Month]
+    )
+)
+
+// Cost by Month - Alternative calculation
+Cost by Month = 
+CALCULATE(
+    [Total Cost],
+    VALUES('Calendar'[Month])
+)
+
+// VM Cost (Azure only) - Virtual Machines cost
+VM Cost = 
+CALCULATE(
+    SUM(AzureUsage[PreTaxCost]),
+    KEEPFILTERS(AzureUsage[ServiceName] = "Virtual Machines")
+)
+
+// Cost by SKU - License costs
+Cost by SKU = 
+SUMX(
+    InvoiceLines,
+    InvoiceLines[TotalAmount]
+)
+
+// Average Monthly Cost - Average cost per month
+Average Monthly Cost = 
+AVERAGEX(
+    VALUES('Calendar'[Month]),
+    [Monthly Cost]
+)
+
+// Cost Trend - Month-over-month change
+Cost Trend = 
+VAR CurrentMonth = [Monthly Cost]
+VAR PreviousMonth = 
+    CALCULATE(
+        [Monthly Cost],
+        DATEADD('Calendar'[Date], -1, MONTH)
+    )
+RETURN
+    IF(
+        PreviousMonth > 0,
+        (CurrentMonth - PreviousMonth) / PreviousMonth,
+        BLANK()
+    )
+
+// Value Score (Workload) - Usage per dollar
+Value Score = 
+VAR UsageCount = 
+    SUMX(EmailUsage, EmailUsage[SendCount]) + 
+    SUMX(TeamsUsage, TeamsUsage[ChatMessages])
+VAR Cost = [Cost by Service]
+RETURN
+    IF(
+        Cost > 0,
+        UsageCount / Cost,
+        BLANK()
+    )
+
+// License Optimization Metrics
+Total Licenses = 
+DISTINCTCOUNT(Licenses[UserPrincipalName])
+
+Active Users (30 days) = 
+DISTINCTCOUNT(
+    FILTER(
+        EmailUsage,
+        EmailUsage[SendCount] > 0 || EmailUsage[ReceivedCount] > 0
+    ),
+    EmailUsage[UserPrincipalName]
+)
+
+Inactive Users (30 days) = 
+[Total Licenses] - [Active Users (30 days)]
+
+Inactive User Percentage = 
+DIVIDE(
+    [Inactive Users (30 days)],
+    [Total Licenses],
+    0
+)
+
+// Azure-specific measures
+Azure Total Cost = 
+SUM(AzureUsage[PreTaxCost])
+
+Azure Cost by Service = 
+SUMX(
+    VALUES(AzureUsage[ServiceName]),
+    CALCULATE(SUM(AzureUsage[PreTaxCost]))
+)
+
+Azure Cost by Resource Group = 
+SUMX(
+    VALUES(AzureUsage[ResourceGroup]),
+    CALCULATE(SUM(AzureUsage[PreTaxCost]))
+)
+
+// Top 10 Resources by Cost
+Top 10 Resources = 
+TOPN(
+    10,
+    VALUES(AzureUsage[ResourceId]),
+    [Azure Total Cost],
+    DESC
+)
+
+// Teams Telephony Metrics
+Total PSTN Minutes = 
+SUMX(
+    FILTER(PSTNCallRecords, PSTNCallRecords[IsPSTN] = TRUE()),
+    PSTNCallRecords[DurationMinutes]
+)
+
+Total PSTN Calls = 
+COUNTROWS(
+    FILTER(PSTNCallRecords, PSTNCallRecords[IsPSTN] = TRUE())
+)
+
+Average Call Duration = 
+DIVIDE(
+    [Total PSTN Minutes],
+    [Total PSTN Calls],
+    0
+)
+
+// SharePoint/OneDrive Metrics
+Total Storage Used (GB) = 
+SUM(OneDriveUsage[StorageUsedGB])
+
+Average Storage per User = 
+DIVIDE(
+    [Total Storage Used (GB)],
+    DISTINCTCOUNT(OneDriveUsage[UserPrincipalName]),
+    0
+)
+
+// Budget and Alert Measures
+Budget Remaining = 
+VAR Budget = 
+    SUMX(
+        VALUES('Budget'[Service]),
+        'Budget'[MonthlyBudget]
+    )
+VAR CurrentCost = [Total Cost]
+RETURN
+    Budget - CurrentCost
+
+Budget Utilization % = 
+DIVIDE(
+    [Total Cost],
+    SUM('Budget'[MonthlyBudget]),
+    0
+)
+
+// Year-over-Year Comparison
+Cost YoY Change = 
+VAR CurrentYear = 
+    CALCULATE(
+        [Total Cost],
+        YEAR('Calendar'[Date]) = YEAR(TODAY())
+    )
+VAR PreviousYear = 
+    CALCULATE(
+        [Total Cost],
+        YEAR('Calendar'[Date]) = YEAR(TODAY()) - 1
+    )
+RETURN
+    IF(
+        PreviousYear > 0,
+        (CurrentYear - PreviousYear) / PreviousYear,
+        BLANK()
+    )
+

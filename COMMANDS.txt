@@ -1,0 +1,19 @@
+# COPY-PASTE READY COMMANDS
+
+## Start Application
+```bash
+cd "/Users/jshicks3/Microsoft Expenses" && ./start.sh
+```
+
+## Run Full Refresh  
+```bash
+cd "/Users/jshicks3/Microsoft Expenses" && ./run-refresh.sh
+```
+
+## Test Connection
+```bash
+cd "/Users/jshicks3/Microsoft Expenses" && ./test-connection.sh
+```
+
+All commands handle spaces in paths correctly and work when copy-pasted.
+

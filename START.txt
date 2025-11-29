@@ -1,0 +1,20 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║     MICROSOFT COST ANALYTICS - START APPLICATION             ║
+║                                                               ║
+╚══════════════════════════════════════════════════════════════╝
+
+COPY THIS LINE AND PASTE INTO TERMINAL:
+
+cd "/Users/jshicks3/Microsoft Expenses" && ./start.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WHAT HAPPENS:
+✓ Server starts
+✓ Browser opens automatically in Comet
+✓ You sign in (admin account first, then invoice account)
+✓ Interface loads ready to use
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
